@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,7 +44,7 @@ body::before {
 }
 
 header {
-    height: 76px;
+    min-height: 76px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -76,8 +76,8 @@ nav a {
     color: #aaa;
     text-decoration: none;
     font-size: 14px;
-    transition: .2s;
     cursor: pointer;
+    transition: .2s;
 }
 
 nav a:hover {
@@ -168,7 +168,11 @@ nav a:hover {
     color: var(--red);
 }
 
-.hero .button {
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
     margin-top: 30px;
 }
 
@@ -302,6 +306,14 @@ nav a:hover {
     font-size: 13px;
 }
 
+.verify-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
 footer {
     border-top: 1px solid #222;
     padding: 28px 8%;
@@ -318,7 +330,6 @@ footer span {
 @media(max-width: 650px) {
     header {
         padding: 15px 5%;
-        height: auto;
         flex-wrap: wrap;
         gap: 15px;
     }
@@ -338,6 +349,11 @@ footer span {
     .product {
         margin: 40px 5%;
         padding: 24px;
+    }
+
+    .verify-box {
+        margin: 50px 5%;
+        padding: 25px;
     }
 }
 </style>
@@ -369,9 +385,15 @@ footer span {
             for Murder Mystery 2.
         </p>
 
-        <button class="button" onclick="showPage('configs')">
-            EXPLORE CONFIGS
-        </button>
+        <div class="hero-actions">
+            <button class="button" onclick="showPage('configs')">
+                EXPLORE CONFIGS
+            </button>
+
+            <a class="button secondary" href="/api/login">
+                CONNECT ROBLOX
+            </a>
+        </div>
     </section>
 
     <section class="section">
@@ -383,6 +405,7 @@ footer span {
 
         <div class="card">
             <div class="card-label">PROJECT INFORMATION</div>
+
             <h3>Matcha External MM2 Closet</h3>
 
             <p>
@@ -447,7 +470,6 @@ footer span {
         </div>
 
         <div class="product-actions">
-
             <a
                 class="button"
                 href="https://www.roblox.com/game-pass/2136107920"
@@ -460,7 +482,6 @@ footer span {
                 onclick="showPage('verify')">
                 VERIFY PURCHASE
             </button>
-
         </div>
     </section>
 
@@ -475,16 +496,20 @@ footer span {
         <h1>Verify Purchase</h1>
 
         <p>
-            Check your Game Pass ownership through the official
-            Roblox verification integration.
+            Connect your Roblox account to continue
+            with the account verification process.
         </p>
 
         <div class="status">
-            Roblox authentication is not connected yet.
-            No purchase has been verified.
+            Roblox account connection is required.
+            Game Pass ownership has not yet been verified.
         </div>
 
-        <div style="margin-top:25px">
+        <div class="verify-actions">
+            <a class="button" href="/api/login">
+                CONNECT ROBLOX
+            </a>
+
             <button class="button secondary"
                 onclick="showPage('product')">
                 BACK TO PRODUCT
@@ -517,3 +542,4 @@ function showPage(pageId) {
 
 </body>
 </html>
+```
