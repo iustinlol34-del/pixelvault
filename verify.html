@@ -4,38 +4,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Purchase Verification | Matcha</title>
+<title>Matcha | Purchase Verification</title>
 <style>
 * { box-sizing: border-box; }
 body {
-    background: #080910;
-    color: white;
-    font-family: Arial, sans-serif;
+    margin: 0;
     min-height: 100vh;
     display: grid;
     place-items: center;
-    margin: 0;
+    background: #080910;
+    color: white;
+    font-family: Arial, sans-serif;
 }
 .card {
     width: min(440px, 90%);
-    background: #131421;
-    border: 1px solid #393052;
-    border-radius: 18px;
     padding: 40px;
     text-align: center;
+    border: 1px solid #393052;
+    background: #131421;
+    border-radius: 18px;
     box-shadow: 0 0 50px #7655ff22;
 }
-.icon {
-    font-size: 42px;
-    color: #a78bfa;
-}
-h1 { font-size: 26px; }
+h1 { font-size: 27px; }
 p { color: #aaa; line-height: 1.6; }
-.status {
-    margin-top: 25px;
-    padding: 14px;
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    background: #7855e9;
+    color: white;
+    border: 0;
     border-radius: 9px;
+    font-size: 15px;
+    cursor: pointer;
+}
+button:hover { background: #9272ff; }
+#result {
+    display: none;
+    margin-top: 22px;
+    padding: 15px;
     background: #242033;
+    border-radius: 9px;
     color: #c4b5fd;
 }
 small {
@@ -47,16 +56,24 @@ small {
 </head>
 <body>
 <div class="card">
-    <div class="icon">✦</div>
-    <h1>Purchase Verification</h1>
-    <p>Matcha External MM2</p>
-    <div class="status">
-        Verification page ready
+    <h1>Matcha External MM2</h1>
+    <p>Purchase Verification</p>
+
+    <p>Click below to check the purchase verification status.</p>
+
+    <button onclick="verify()">Verify Purchase</button>
+
+    <div id="result">
+        Demo only: no purchase has been verified.
     </div>
-    <small>
-        No Roblox or Bybit purchase has been verified.
-        Official purchase confirmation is required.
-    </small>
+
+    <small>Official Roblox purchase verification is not connected.</small>
 </div>
+
+<script>
+function verify() {
+    document.getElementById("result").style.display = "block";
+}
+</script>
 </body>
 </html>
