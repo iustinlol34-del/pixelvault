@@ -4,194 +4,430 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matcha External | MM2</title>
+<title>MATCHA | External</title>
 
 <style>
+:root {
+    --red: #ff263f;
+    --red-dark: #a50e24;
+    --bg: #080808;
+    --panel: #111111;
+    --border: #292020;
+    --muted: #898989;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html { scroll-behavior: smooth; }
+
 body {
-    min-height: 100vh;
-    background: #080910;
+    background: var(--bg);
     color: white;
     font-family: Arial, sans-serif;
+    min-height: 100vh;
     overflow-x: hidden;
 }
 
-#cursor-glow {
+#glow {
     position: fixed;
-    width: 420px;
-    height: 420px;
+    width: 440px;
+    height: 440px;
     border-radius: 50%;
     background: radial-gradient(circle,
-        rgba(120, 75, 255, 0.18),
-        rgba(65, 110, 255, 0.07) 40%,
+        rgba(255,38,63,.15),
+        rgba(255,38,63,.05) 40%,
         transparent 70%);
-    transform: translate(-50%, -50%);
+    transform: translate(-50%,-50%);
     pointer-events: none;
     z-index: 0;
 }
 
 header {
-    padding: 25px 8%;
-    border-bottom: 1px solid #222332;
+    height: 76px;
+    padding: 0 8%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    position: relative;
-    z-index: 2;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,8,8,.85);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 .logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #a78bfa;
-    letter-spacing: 2px;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span { color: var(--red); }
+
+nav {
+    display: flex;
+    gap: 30px;
 }
 
 nav a {
-    color: #aaa;
     text-decoration: none;
-    margin-left: 25px;
-    transition: .3s;
+    color: #999;
+    font-size: 14px;
+    transition: .25s;
 }
 
-nav a:hover {
-    color: white;
-}
+nav a:hover { color: var(--red); }
 
 .hero {
     position: relative;
     z-index: 1;
+    min-height: 510px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 125px 20px 100px;
+    padding: 60px 20px;
+}
+
+.tag {
+    color: var(--red);
+    border: 1px solid #571522;
+    background: #210a0f;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 7vw, 75px);
-    background: linear-gradient(90deg, #fff, #a78bfa, #7195ff);
-    -webkit-background-clip: text;
-    color: transparent;
-    filter: drop-shadow(0 0 25px #7655ff66);
+    font-size: clamp(45px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--red);
+    text-shadow: 0 0 35px #ff263f66;
 }
 
 .hero p {
-    color: #999;
+    color: var(--muted);
+    max-width: 550px;
+    line-height: 1.8;
     margin-top: 20px;
-    font-size: 16px;
 }
+
+.btn {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    background: var(--red);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.btn:hover {
+    background: #ff4358;
+    box-shadow: 0 0 25px #ff263f66;
+    transform: translateY(-2px);
+}
+
+.hero .btn { margin-top: 30px; }
 
 .section {
     position: relative;
     z-index: 1;
-    max-width: 950px;
+    max-width: 1100px;
     margin: auto;
-    padding: 30px 20px 100px;
+    padding: 55px 25px 100px;
 }
 
-.section h2 {
-    margin-bottom: 25px;
-    font-size: 25px;
-}
-
-.config-card {
-    display: block;
-    padding: 30px;
-    border: 1px solid #292941;
-    border-radius: 16px;
-    background: rgba(18, 19, 34, .85);
-    text-decoration: none;
-    color: white;
-    transition: .3s;
-    cursor: pointer;
-}
-
-.config-card:hover {
-    transform: translateY(-5px);
-    border-color: #9272ff;
-    box-shadow: 0 0 35px #7655ff30;
-}
-
-.config-card h3 {
-    font-size: 22px;
+.section-label {
+    color: var(--red);
+    font-size: 11px;
+    letter-spacing: 3px;
     margin-bottom: 12px;
 }
 
-.config-card p {
-    color: #999;
-    line-height: 1.6;
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
 }
 
-.open {
-    display: inline-block;
-    margin-top: 22px;
-    padding: 11px 20px;
-    background: #7855e9;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: linear-gradient(145deg,#151111,#0d0d0d);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--red-dark);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px #ff263f12;
+}
+
+.card-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #321018;
+    border-radius: 10px;
+    color: var(--red);
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card .btn { margin-top: 23px; }
+
+.product {
+    display: none;
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    margin: 30px auto 100px;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid #501521;
+    border-radius: 15px;
+}
+
+.product.active { display: block; }
+
+.product h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.product p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.product .btn { margin: 10px 8px 0 0; }
+
+.verify {
+    display: none;
+    position: relative;
+    z-index: 2;
+    max-width: 500px;
+    margin: 30px auto 100px;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid #501521;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.verify.active { display: block; }
+
+.verify h2 { margin-bottom: 15px; }
+
+.verify p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    background: #211014;
+    color: #ff9aa7;
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 footer {
     position: relative;
     z-index: 1;
-    text-align: center;
+    border-top: 1px solid var(--border);
     padding: 30px;
-    border-top: 1px solid #222332;
+    text-align: center;
     color: #666;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    header { padding: 0 5%; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
 }
 </style>
 </head>
 
 <body>
 
-<div id="cursor-glow"></div>
+<div id="glow"></div>
 
 <header>
-    <div class="logo">MATCHA.</div>
+    <div class="logo">MATCHA<span>.</span></div>
+
     <nav>
-        <a href="#">Home</a>
-        <a href="#configs">Configs</a>
+        <a href="#" onclick="home()">Home</a>
+        <a href="#configs" onclick="home()">Configs</a>
+        <a href="#verification" onclick="showVerify()">Verify</a>
     </nav>
 </header>
 
+<main id="home">
+
 <section class="hero">
-    <h1>Matcha External</h1>
-    <p>Premium gaming configurations. Minimal design. Maximum customization.</p>
+    <div class="tag">MATCHA EXTERNAL PROJECT</div>
+
+    <h1>MATCHA <span>EXTERNAL</span></h1>
+
+    <p>
+        Explore gaming configurations, gameplay recommendations
+        and customization guides designed for your experience.
+    </p>
+
+    <a href="#configs" class="btn">EXPLORE CONFIGS →</a>
 </section>
 
 <section class="section" id="configs">
+
+    <div class="section-label">LIBRARY / 01</div>
     <h2>Gaming Configurations</h2>
 
-    <a class="config-card"
-       href="verify.html"
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-icon">M</div>
+
+            <h3>Matcha external MM2 closet</h3>
+
+            <p>
+                Matcha external configuration for Murder Mystery 2,
+                explore the project and its available settings.
+            </p>
+
+            <button class="btn" onclick="showProduct()">
+                EXPLORE PROJECT →
+            </button>
+        </div>
+
+    </div>
+</section>
+</main>
+
+<section class="product" id="product">
+
+    <div class="section-label">CONFIGURATION / MM2</div>
+
+    <h2>Matcha external MM2 closet</h2>
+
+    <p>
+        A gaming companion project for Murder Mystery 2.
+        Discover gameplay tips, settings recommendations
+        and strategies to improve your matches.
+    </p>
+
+    <p><b>Product:</b> Matcha External MM2</p>
+    <p><b>Platform:</b> Roblox</p>
+    <p><b>Game Pass ID:</b> 2136347244</p>
+
+    <a class="btn"
+       href="https://www.roblox.com/game-pass/2136347244"
        target="_blank"
        rel="noopener noreferrer">
-
-        <h3>Matcha external MM2 closet</h3>
-
-        <p>
-        Matcha external configuration for Murder Mystery 2,
-        explore the project and its available settings.
-        </p>
-
-        <span class="open">Explore Project →</span>
+       BUY WITH ROBUX ↗
     </a>
+
+    <button class="btn" onclick="showVerify()">
+       VERIFY PURCHASE
+    </button>
+
+    <p>
+        Purchase ownership verification requires a secure
+        Roblox authentication integration.
+    </p>
+</section>
+
+<section class="verify" id="verification">
+
+    <div class="section-label">ACCOUNT / VERIFICATION</div>
+
+    <h2>Verify Purchase</h2>
+
+    <p>
+        Check your Game Pass ownership through the official
+        Roblox verification integration.
+    </p>
+
+    <div class="status" id="status">
+        Roblox authentication is not connected yet.
+        No purchase has been verified.
+    </div>
+
+    <button class="btn" onclick="showProduct()">
+        BACK TO CONFIGURATION
+    </button>
+
 </section>
 
 <footer>
-    © 2027 Matcha External. All rights reserved.
+    MATCHA EXTERNAL © 2027 — All rights reserved.
 </footer>
 
 <script>
-const glow = document.getElementById("cursor-glow");
+const glow = document.getElementById("glow");
 
-document.addEventListener("mousemove", (event) => {
-    glow.style.left = event.clientX + "px";
-    glow.style.top = event.clientY + "px";
+document.addEventListener("mousemove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
 });
+
+function home() {
+    document.getElementById("product").classList.remove("active");
+    document.getElementById("verification").classList.remove("active");
+    document.getElementById("home").style.display = "block";
+}
+
+function showProduct() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("product").classList.add("active");
+    document.getElementById("verification").classList.remove("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function showVerify() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("product").classList.remove("active");
+    document.getElementById("verification").classList.add("active");
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
 </script>
 
 </body>
