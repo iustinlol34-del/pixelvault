@@ -1,13 +1,13 @@
-
+```javascript
 const crypto = require("crypto");
 
 module.exports = async (req, res) => {
   const clientId = process.env.ROBLOX_CLIENT_ID;
   const clientSecret = process.env.ROBLOX_CLIENT_SECRET;
+  const redirectUri = process.env.ROBLOX_REDIRECT_URI;
 
   const fail = (message) => {
     res.setHeader("Cache-Control", "no-store");
-    res.setHeader("Content-Type", "text/plain; charset=utf-8");
     return res.status(400).send(message);
   };
 
@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
     return res.status(405).send("Method not allowed.");
   }
 
-  if (!clientId || !clientSecret) {
+  if (!clientId || !clientSecret || !redirectUri) {
     return res.status(500).send("OAuth configuration is incomplete.");
   }
 
@@ -25,11 +25,6 @@ module.exports = async (req, res) => {
     .map(item => item.trim())
     .find(item => item.startsWith("matcha_oauth="));
 
-  res.setHeader(
-    "Set-Cookie",
-    "matcha_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0"
-  );
-
   if (req.query.error) {
     return fail("Roblox authorization was cancelled.");
   }
@@ -37,8 +32,12 @@ module.exports = async (req, res) => {
   const code = req.query.code;
   const state = req.query.state;
 
-  if (!cookie || !code || !state) {
-    return fail("Missing OAuth information. Please try again.");
+  if (
+    !cookie ||
+    typeof code !== "string" ||
+    typeof state !== "string"
+  ) {
+    return fail("Missing OAuth information.");
   }
 
   try {
@@ -84,7 +83,8 @@ module.exports = async (req, res) => {
       client_id: clientId,
       client_secret: clientSecret,
       grant_type: "authorization_code",
-      code: code,
+      code,
+      redirect_uri: redirectUri,
       code_verifier: session.verifier
     });
 
@@ -106,7 +106,7 @@ module.exports = async (req, res) => {
     const tokens = await tokenResponse.json();
 
     if (!tokens.access_token) {
-      return fail("Roblox did not return an access token.");
+      return fail("Missing access token.");
     }
 
     const profileResponse = await fetch(
@@ -124,55 +124,36 @@ module.exports = async (req, res) => {
 
     const user = await profileResponse.json();
 
-    if (!user.sub) {
-      return fail("Roblox user ID was not returned.");
+    if (!user.sub || !user.preferred_username) {
+      return fail("Roblox profile information is incomplete.");
     }
 
-    const username = String(
-      user.preferred_username || "Roblox User"
-    ).replace(/[&<>"']/g, "");
+    const userPayload = Buffer.from(
+      JSON.stringify({
+        userId: String(user.sub),
+        username: String(user.preferred_username),
+        exp: Math.floor(Date.now() / 1000) + 604800
+      })
+    ).toString("base64url");
+
+    const userSignature = crypto
+      .createHmac("sha256", clientSecret)
+      .update(userPayload)
+      .digest("base64url");
+
+    const userCookie = `${userPayload}.${userSignature}`;
 
     res.setHeader("Cache-Control", "no-store");
-    res.setHeader("Content-Type", "text/html; charset=utf-8");
 
-    return res.status(200).send(`
-      <!DOCTYPE html>
-      <html>
-      <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Matcha - Connected</title>
-        <style>
-          body {
-            background: #090909;
-            color: white;
-            font-family: Arial, sans-serif;
-            display: grid;
-            place-items: center;
-            min-height: 90vh;
-          }
-          .card {
-            background: #151515;
-            border: 1px solid #8b1717;
-            border-radius: 14px;
-            padding: 32px;
-            text-align: center;
-          }
-          h1 { color: #e33; }
-          a { color: #f66; }
-        </style>
-      </head>
-      <body>
-        <div class="card">
-          <h1>Roblox Connected</h1>
-          <p>Username: ${username}</p>
-          <p>User ID: ${user.sub}</p>
-          <a href="/">Return to Matcha</a>
-        </div>
-      </body>
-      </html>
-    `);
+    res.setHeader("Set-Cookie", [
+      "matcha_oauth=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0",
+      `matcha_user=${userCookie}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=604800`
+    ]);
+
+    return res.redirect(302, "/?connected=1");
 
   } catch (error) {
     return fail("An error occurred during authentication.");
   }
 };
+```
