@@ -4,274 +4,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelVault</title>
+<title>Matcha External | MM2</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: #08080d;
-  color: white;
-  font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #080910;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+#cursor-glow {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+        rgba(120, 75, 255, 0.18),
+        rgba(65, 110, 255, 0.07) 40%,
+        transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 header {
-  height: 75px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #0c0b13;
-  border-bottom: 1px solid #252033;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+    padding: 25px 8%;
+    border-bottom: 1px solid #222332;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
 }
 
 .logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.logo span {
-  color: #a855f7;
-}
-
-nav {
-  display: flex;
-  gap: 30px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #a78bfa;
+    letter-spacing: 2px;
 }
 
 nav a {
-  color: #aaa;
-  text-decoration: none;
-  font-size: 14px;
-  transition: .2s;
+    color: #aaa;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
 }
 
 nav a:hover {
-  color: #c084fc;
+    color: white;
 }
 
 .hero {
-  min-height: 490px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 50px 20px;
-  background:
-    radial-gradient(ellipse at center, #29133d 0%, #100d19 40%, #08080d 75%);
-}
-
-.tag {
-  color: #c084fc;
-  background: #281638;
-  border: 1px solid #583078;
-  padding: 9px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 125px 20px 100px;
 }
 
 .hero h1 {
-  font-size: 60px;
-  margin: 25px 0 15px;
-}
-
-.hero h1 span {
-  color: #b66cff;
+    font-size: clamp(42px, 7vw, 75px);
+    background: linear-gradient(90deg, #fff, #a78bfa, #7195ff);
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 25px #7655ff66);
 }
 
 .hero p {
-  color: #999;
-  font-size: 16px;
-  margin-bottom: 30px;
+    color: #999;
+    margin-top: 20px;
+    font-size: 16px;
 }
 
-.main-button {
-  background: #9333ea;
-  color: white;
-  padding: 15px 32px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  transition: .2s;
+.section {
+    position: relative;
+    z-index: 1;
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px 100px;
 }
 
-.main-button:hover {
-  background: #ad5af5;
-  box-shadow: 0 0 25px #9333ea66;
+.section h2 {
+    margin-bottom: 25px;
+    font-size: 25px;
 }
 
-.configs {
-  min-height: 500px;
-  padding: 75px 8%;
-  display: none;
+.config-card {
+    display: block;
+    padding: 30px;
+    border: 1px solid #292941;
+    border-radius: 16px;
+    background: rgba(18, 19, 34, .85);
+    text-decoration: none;
+    color: white;
+    transition: .3s;
+    cursor: pointer;
 }
 
-.configs:target {
-  display: block;
+.config-card:hover {
+    transform: translateY(-5px);
+    border-color: #9272ff;
+    box-shadow: 0 0 35px #7655ff30;
 }
 
-#home:target ~ #configs {
-  display: none;
+.config-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
 }
 
-.configs h2 {
-  font-size: 34px;
-  margin-bottom: 10px;
+.config-card p {
+    color: #999;
+    line-height: 1.6;
 }
 
-.subtitle {
-  color: #888;
-  margin-bottom: 35px;
-}
-
-.product {
-  width: 100%;
-  max-width: 390px;
-  background: #12111b;
-  border: 1px solid #342444;
-  border-radius: 15px;
-  padding: 25px;
-  transition: .25s;
-}
-
-.product:hover {
-  transform: translateY(-5px);
-  border-color: #a855f7;
-  box-shadow: 0 0 25px #9333ea22;
-}
-
-.product-image {
-  height: 170px;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle, #48216b, #171020 70%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 45px;
-  margin-bottom: 22px;
-}
-
-.product h3 {
-  font-size: 22px;
-  margin-bottom: 12px;
-}
-
-.product p {
-  color: #999;
-  line-height: 1.6;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.price {
-  color: #c084fc;
-  font-size: 23px;
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.buy {
-  display: block;
-  width: 100%;
-  padding: 14px;
-  background: #9333ea;
-  color: white;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 8px;
-  font-weight: bold;
-}
-
-.buy:hover {
-  background: #7e22ce;
+.open {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 11px 20px;
+    background: #7855e9;
+    border-radius: 8px;
+    font-size: 14px;
 }
 
 footer {
-  border-top: 1px solid #252033;
-  padding: 30px;
-  text-align: center;
-  color: #666;
-}
-
-@media(max-width: 600px) {
-  .hero h1 { font-size: 40px; }
-  header { padding: 0 5%; }
-  nav { gap: 15px; }
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #222332;
+    color: #666;
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">Pixel<span>Vault</span></div>
+<div id="cursor-glow"></div>
 
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#configs">CONFIGS</a>
-  </nav>
+<header>
+    <div class="logo">MATCHA.</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#configs">Configs</a>
+    </nav>
 </header>
 
-<section class="hero" id="home">
-  <span class="tag">WELCOME TO PIXELVAULT</span>
-
-  <h1>Discover <span>PixelVault.</span></h1>
-
-  <p>Your destination for gaming configurations.</p>
-
-  <a href="#configs" class="main-button">
-    EXPLORE CONFIGS
-  </a>
+<section class="hero">
+    <h1>Matcha External</h1>
+    <p>Premium gaming configurations. Minimal design. Maximum customization.</p>
 </section>
 
-<section class="configs" id="configs">
+<section class="section" id="configs">
+    <h2>Gaming Configurations</h2>
 
-  <h2>Our Configurations</h2>
+    <a class="config-card"
+       href="verify.html"
+       target="_blank"
+       rel="noopener noreferrer">
 
-  <p class="subtitle">
-    Explore our available gaming configurations.
-  </p>
+        <h3>Matcha external MM2 closet</h3>
 
-  <div class="product">
+        <p>
+        Matcha external configuration for Murder Mystery 2,
+        explore the project and its available settings.
+        </p>
 
-    <div class="product-image">✦</div>
-
-    <h3>Matcha External MM2 Closet</h3>
-
-    <p>
-      Matcha External configuration for Murder Mystery 2.
-      Explore the project and its available settings.
-    </p>
-
-    <div class="price">10 Robux</div>
-
-    <a
-      class="buy"
-      href="https://www.roblox.com/game-pass/2136107920"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      BUY WITH ROBUX
+        <span class="open">Explore Project →</span>
     </a>
-
-  </div>
-
 </section>
 
 <footer>
-  © 2027 PixelVault. All rights reserved.
+    © 2027 Matcha External. All rights reserved.
 </footer>
+
+<script>
+const glow = document.getElementById("cursor-glow");
+
+document.addEventListener("mousemove", (event) => {
+    glow.style.left = event.clientX + "px";
+    glow.style.top = event.clientY + "px";
+});
+</script>
 
 </body>
 </html>
