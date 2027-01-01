@@ -1,79 +1,111 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matcha | Purchase Verification</title>
-<style>
-* { box-sizing: border-box; }
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #080910;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-.card {
-    width: min(440px, 90%);
-    padding: 40px;
-    text-align: center;
-    border: 1px solid #393052;
-    background: #131421;
-    border-radius: 18px;
-    box-shadow: 0 0 50px #7655ff22;
-}
-h1 { font-size: 27px; }
-p { color: #aaa; line-height: 1.6; }
-button {
-    width: 100%;
-    margin-top: 20px;
-    padding: 15px;
-    background: #7855e9;
-    color: white;
-    border: 0;
-    border-radius: 9px;
-    font-size: 15px;
-    cursor: pointer;
-}
-button:hover { background: #9272ff; }
-#result {
-    display: none;
-    margin-top: 22px;
-    padding: 15px;
-    background: #242033;
-    border-radius: 9px;
-    color: #c4b5fd;
-}
-small {
-    display: block;
-    margin-top: 20px;
-    color: #777;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Matcha | Purchase Verification</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #080808;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: min(440px, 90%);
+      padding: 40px;
+      text-align: center;
+      background: #141414;
+      border: 1px solid #701b1b;
+      border-radius: 16px;
+      box-shadow: 0 0 35px #ff000018;
+    }
+
+    h1 {
+      font-size: 27px;
+      color: #ff3535;
+    }
+
+    p {
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px;
+      background: #b91c1c;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #dc2626;
+    }
+
+    small {
+      display: block;
+      margin-top: 20px;
+      color: #777;
+    }
+
+    .status {
+      margin-top: 22px;
+      padding: 14px;
+      background: #211313;
+      border-radius: 9px;
+      color: #ff7777;
+      font-size: 13px;
+    }
+  </style>
 </head>
+
 <body>
-<div class="card">
-    <h1>Matcha External MM2</h1>
+  <div class="card">
+    <h1>MATCHA EXTERNAL MM2</h1>
+
     <p>Purchase Verification</p>
 
-    <p>Click below to check the purchase verification status.</p>
+    <p>
+      Connect your Roblox account to continue
+      with the verification process.
+    </p>
 
-    <button onclick="verify()">Verify Purchase</button>
+    <button onclick="connectRoblox()">
+      CONNECT ROBLOX
+    </button>
 
-    <div id="result">
-        Demo only: no purchase has been verified.
+    <div class="status">
+      Roblox account verification is required.
     </div>
 
-    <small>Official Roblox purchase verification is not connected.</small>
-</div>
+    <small>
+      Matcha is an independent community website
+      and is not affiliated with Roblox.
+    </small>
+  </div>
 
-<script>
-function verify() {
-    document.getElementById("result").style.display = "block";
-}
-</script>
+  <script>
+    function connectRoblox() {
+      window.location.href = "/api/login";
+    }
+  </script>
 </body>
 </html>
+```
