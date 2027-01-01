@@ -4,116 +4,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelVault | Matcha External Config</title>
+<title>PixelVault</title>
+
 <style>
-* { box-sizing: border-box; }
-body {
+* {
   margin: 0;
-  background: #090910;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #08080d;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
-  padding: 25px 8%;
+  height: 75px;
+  padding: 0 8%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #252536;
+  justify-content: space-between;
+  background: #0c0b13;
+  border-bottom: 1px solid #252033;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-.logo { font-size: 25px; font-weight: bold; }
-.logo span { color: #a855f7; }
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #a855f7;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
 nav a {
   color: #aaa;
   text-decoration: none;
-  margin-left: 20px;
+  font-size: 14px;
+  transition: .2s;
 }
+
+nav a:hover {
+  color: #c084fc;
+}
+
 .hero {
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 100px 20px 70px;
+  padding: 50px 20px;
+  background:
+    radial-gradient(ellipse at center, #29133d 0%, #100d19 40%, #08080d 75%);
 }
+
 .tag {
   color: #c084fc;
-  background: #211331;
-  padding: 9px 16px;
+  background: #281638;
+  border: 1px solid #583078;
+  padding: 9px 18px;
   border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
-h1 { font-size: 58px; margin-bottom: 15px; }
-h1 span { color: #a855f7; }
-.hero p { color: #999; font-size: 17px; }
-.card {
-  max-width: 430px;
-  margin: 20px auto 80px;
-  padding: 30px;
-  background: #141420;
-  border: 1px solid #39304d;
-  border-radius: 18px;
-  text-align: center;
+
+.hero h1 {
+  font-size: 60px;
+  margin: 25px 0 15px;
 }
-.card h2 { font-size: 25px; }
-.card p { color: #aaa; line-height: 1.6; }
-.price {
-  font-size: 30px;
-  color: #c084fc;
-  font-weight: bold;
+
+.hero h1 span {
+  color: #b66cff;
 }
-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 12px;
-  border: 0;
-  border-radius: 9px;
+
+.hero p {
+  color: #999;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.main-button {
   background: #9333ea;
   color: white;
+  padding: 15px 32px;
+  border-radius: 8px;
+  text-decoration: none;
   font-weight: bold;
-  cursor: pointer;
+  transition: .2s;
 }
-button:hover { background: #7e22ce; }
-.secondary { background: #292438; }
+
+.main-button:hover {
+  background: #ad5af5;
+  box-shadow: 0 0 25px #9333ea66;
+}
+
+.configs {
+  min-height: 500px;
+  padding: 75px 8%;
+  display: none;
+}
+
+.configs:target {
+  display: block;
+}
+
+#home:target ~ #configs {
+  display: none;
+}
+
+.configs h2 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 35px;
+}
+
+.product {
+  width: 100%;
+  max-width: 390px;
+  background: #12111b;
+  border: 1px solid #342444;
+  border-radius: 15px;
+  padding: 25px;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+  box-shadow: 0 0 25px #9333ea22;
+}
+
+.product-image {
+  height: 170px;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, #48216b, #171020 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 45px;
+  margin-bottom: 22px;
+}
+
+.product h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.product p {
+  color: #999;
+  line-height: 1.6;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.price {
+  color: #c084fc;
+  font-size: 23px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.buy {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: #9333ea;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.buy:hover {
+  background: #7e22ce;
+}
+
 footer {
+  border-top: 1px solid #252033;
+  padding: 30px;
   text-align: center;
   color: #666;
-  padding: 30px;
-  border-top: 1px solid #252536;
 }
-@media (max-width: 600px) {
-  h1 { font-size: 39px; }
-  header { padding: 20px 5%; }
+
+@media(max-width: 600px) {
+  .hero h1 { font-size: 40px; }
+  header { padding: 0 5%; }
+  nav { gap: 15px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">Pixel<span>Vault</span></div>
+
   <nav>
-    <a href="#home">Home</a>
-    <a href="#config">Config</a>
+    <a href="#home">HOME</a>
+    <a href="#configs">CONFIGS</a>
   </nav>
 </header>
 
 <section class="hero" id="home">
-  <span class="tag">PIXELVAULT PROJECT</span>
-  <h1>Unlock Your <span>Potential.</span></h1>
-  <p>Your gaming configuration hub.</p>
+  <span class="tag">WELCOME TO PIXELVAULT</span>
+
+  <h1>Discover <span>PixelVault.</span></h1>
+
+  <p>Your destination for gaming configurations.</p>
+
+  <a href="#configs" class="main-button">
+    EXPLORE CONFIGS
+  </a>
 </section>
 
-<section class="card" id="config">
-  <h2>Matcha External Config</h2>
-  <p>Your ultimate gaming configuration.</p>
-  <div class="price">10 Robux</div>
+<section class="configs" id="configs">
 
-  <button onclick="window.open('https://www.roblox.com/game-pass/2136107920', '_blank')">
-    BUY WITH ROBUX
-  </button>
+  <h2>Our Configurations</h2>
 
-  <button class="secondary" onclick="alert('Purchase verification is not configured yet.')">
-    VERIFY PURCHASE
-  </button>
+  <p class="subtitle">
+    Explore our available gaming configurations.
+  </p>
 
-  <p>Purchase verification is currently under development.</p>
+  <div class="product">
+
+    <div class="product-image">✦</div>
+
+    <h3>Matcha External MM2 Closet</h3>
+
+    <p>
+      Matcha External configuration for Murder Mystery 2.
+      Explore the project and its available settings.
+    </p>
+
+    <div class="price">10 Robux</div>
+
+    <a
+      class="buy"
+      href="https://www.roblox.com/game-pass/2136107920"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      BUY WITH ROBUX
+    </a>
+
+  </div>
+
 </section>
 
-<footer>© 2027 PixelVault. All rights reserved.</footer>
+<footer>
+  © 2027 PixelVault. All rights reserved.
+</footer>
 
 </body>
 </html>
